@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Interlúdio</title>
+
+<style>
+
+body{
+    background:black;
+    color:white;
+    font-family: monospace;
+    text-align:center;
+    padding-top:80px;
+}
+
+#titulo{
+    font-size:30px;
+    margin-bottom:40px;
+}
+
+#texto{
+    font-size:22px;
+    width:70%;
+    margin:auto;
+    line-height:1.6;
+}
+
+button{
+    background:white;
+    color:black;
+    border:none;
+    padding:12px 25px;
+    font-size:18px;
+    cursor:pointer;
+}
+
+.cursor{
+    display:inline-block;
+    width:10px;
+    background:white;
+    margin-left:4px;
+    animation: piscar 1s infinite;
+}
+
+@keyframes piscar{
+    0%{opacity:1;}
+    50%{opacity:0;}
+    100%{opacity:1;}
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="titulo">Interludio: Sindrome do heroi - Baco Exu do Blues</div>
+
+<button onclick="iniciar()">Iniciar</button>
+
+<div id="texto"></div>
+
+<audio id="audio" src="Download (online-audio-converter.com).mp3"></audio>
+
+<script>
+
+const frases = [
+{tempo:0.8, texto:"Todas as suas formas de afeto são feitas por excesso de cuidado"},
+{tempo:5.0, texto:"Excesso de proteção"},
+{tempo:7.5, texto:"Porque se todo mundo depender de você"},
+{tempo:11.0, texto:"Ninguém vai poder te abandonar"},
+{tempo:13.5, texto:"Ninguém vai poder te deixar sozinho"},
+{tempo:17.0, texto:"A sua bondade não é genuína"},
+{tempo:19.5, texto:"Cê tá romantizando a sua forma de barganhar afeto"}
+];
+
+let indice = 0;
+const audio = document.getElementById("audio");
+const textoDiv = document.getElementById("texto");
+
+function iniciar(){
+    audio.play();
+}
+
+audio.addEventListener("timeupdate", () => {
+
+    if(indice < frases.length && audio.currentTime >= frases[indice].tempo){
+        digitarFrase(indice);
+        indice++;
+    }
+
+});
+
+function digitarFrase(i){
+
+    let frase = frases[i].texto;
+
+    let proximoTempo = frases[i+1] ? frases[i+1].tempo : audio.duration;
+    let tempoDisponivel = (proximoTempo - frases[i].tempo) * 1000;
+
+    let velocidade = tempoDisponivel / frase.length;
+
+    let j = 0;
+    let linha = document.createElement("div");
+    textoDiv.appendChild(linha);
+
+    function digitar(){
+
+        if(j < frase.length){
+
+            linha.textContent += frase[j];
+            j++;
+
+            setTimeout(digitar, velocidade);
+
+        }
+
+    }
+
+    digitar();
+
+}
+
+</script>
+
+</body>
+</html>
